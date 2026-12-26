@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101426">
+  <meta name="description" content="Create clearer AI prompts and choose a suitable AI model for your task.">
+  <title>PromptPilot AI — Better prompts, smarter model choices</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">✦</span> PromptPilot <span class="brand-ai">AI</span></a>
+  <nav><a href="#how">How it works</a><a href="#about">About</a><button id="installBtn" class="small-btn" hidden>Install app</button></nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow"><span class="pulse"></span> PROMPT ENGINEERING, SIMPLIFIED</div>
+    <h1>Make your idea<br><span>AI-ready.</span></h1>
+    <p>Describe what you want. Get a structured prompt and a practical recommendation for which AI tool to try.</p>
+  </section>
+
+  <section class="workspace">
+    <div class="form-panel">
+      <div class="panel-heading"><div><span class="step">01</span><h2>Describe your task</h2></div><span class="muted">Be as specific as you can</span></div>
+      <label for="task">What do you want AI to do?</label>
+      <textarea id="task" rows="5" placeholder="Example: Build a responsive portfolio website for a first-year engineering student using HTML, CSS and JavaScript. Include projects, skills and a contact form."></textarea>
+      <div class="fields">
+        <div><label for="category">Task category</label><select id="category">
+          <option value="auto">Auto-detect</option><option value="coding">Coding & software</option><option value="writing">Writing & communication</option><option value="research">Research & analysis</option><option value="study">Learning & education</option><option value="image">Image generation</option><option value="business">Business & marketing</option><option value="data">Data & spreadsheets</option>
+        </select></div>
+        <div><label for="level">Desired detail</label><select id="level"><option value="balanced">Balanced</option><option value="detailed">Very detailed</option><option value="concise">Concise</option></select></div>
+      </div>
+      <label for="context">Extra context (optional)</label>
+      <textarea id="context" rows="3" placeholder="Audience, skill level, tools, restrictions, budget, preferred format..."></textarea>
+      <button id="generate" class="primary">Generate my prompt <span>→</span></button>
+      <p class="fineprint">Your text stays in this browser. This demo does not send your task to an AI service.</p>
+    </div>
+    <div class="result-panel">
+      <div class="result-top"><div><span class="step">02</span><h2>Your prompt</h2></div><span id="status" class="status">Waiting for input</span></div>
+      <div id="empty" class="empty"><div class="empty-icon">✧</div><h3>Your optimized prompt will appear here</h3><p>We’ll organize your goal, context, constraints and expected output into a prompt you can use.</p></div>
+      <div id="output" hidden>
+        <div class="prompt-toolbar"><span>READY-TO-USE PROMPT</span><button id="copy" class="small-btn">Copy prompt</button></div>
+        <pre id="promptText"></pre>
+        <div class="recommendation">
+          <div class="recommendation-label">MODEL SUGGESTION</div>
+          <h3 id="modelName">—</h3>
+          <p id="modelReason"></p>
+          <div class="model-note" id="modelNote"></div>
+        </div>
+        <div class="alternatives"><strong>Also consider</strong><p id="alternatives"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="how">
+    <div class="section-heading"><span class="eyebrow">A SIMPLE WORKFLOW</span><h2>From rough idea to useful instruction.</h2></div>
+    <div class="steps">
+      <article><span>01</span><h3>Explain your goal</h3><p>Write naturally. You do not need to know prompt-engineering techniques.</p></article>
+      <article><span>02</span><h3>Get structure</h3><p>The generator adds a role, task, context, constraints and output format.</p></article>
+      <article><span>03</span><h3>Choose a model</h3><p>Use the recommendation as a starting point, then compare results on your task.</p></article>
+    </div>
+  </section>
+  <section id="about" class="notice"><strong>About recommendations</strong><p>Model capabilities, availability, limits and pricing change. PromptPilot gives category-based guidance, not a live benchmark or guarantee. Check each provider’s current documentation before choosing a paid plan.</p></section>
+</main>
+<footer><span>© <span id="year"></span> PromptPilot AI</span><span>Built for clearer instructions and better AI workflows.</span></footer>
+<script src="app.js"></script>
+</body>
+</html>

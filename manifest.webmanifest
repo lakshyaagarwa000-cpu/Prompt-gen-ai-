@@ -1,0 +1,17 @@
+{
+  "name": "PromptPilot AI",
+  "short_name": "PromptPilot",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0c1020",
+  "theme_color": "#101426",
+  "description": "Create better AI prompts and choose a suitable model.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
